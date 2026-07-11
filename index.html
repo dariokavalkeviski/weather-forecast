@@ -2,17 +2,106 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Previsão do Tempo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Previsão do tempo moderna e dinâmica: clima atual, previsão por hora e para 7 dias." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Céu Aberto · Previsão do Tempo</title>
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
+  <link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌤️</text></svg>" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="container">
-    <h1>🌦️ Previsão do Tempo</h1>
-    <input type="text" id="city-input" placeholder="Digite o nome da cidade..." />
-    <button>Buscar</button>
-    <div id="weather-result" class="weather-box"></div>
+<body class="theme-clear-day">
+  <div class="sky" aria-hidden="true">
+    <div class="sky__glow"></div>
+    <div class="sky__stars"></div>
+    <div class="sky__clouds"></div>
   </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">🌤️</span>
+        <div>
+          <h1>Céu Aberto</h1>
+          <p class="brand__tag">previsão do tempo em tempo real</p>
+        </div>
+      </div>
+
+      <div class="search" role="search">
+        <svg class="search__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="city-input"
+          placeholder="Buscar cidade…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Buscar cidade"
+        />
+        <button id="geo-btn" class="search__geo" title="Usar minha localização" aria-label="Usar minha localização">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+        <ul id="suggestions" class="search__suggestions" role="listbox" hidden></ul>
+      </div>
+    </header>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="content" class="content" hidden>
+      <!-- Clima atual -->
+      <section class="card hero" aria-label="Clima atual">
+        <div class="hero__main">
+          <div class="hero__location">
+            <h2 id="place-name">—</h2>
+            <p id="date-now">—</p>
+          </div>
+          <div class="hero__temp-wrap">
+            <div id="hero-icon" class="hero__icon" aria-hidden="true"></div>
+            <div class="hero__temp">
+              <span id="temp-now">–</span><span class="hero__unit">°C</span>
+            </div>
+          </div>
+          <p id="weather-desc" class="hero__desc">—</p>
+          <p class="hero__feels">Sensação térmica de <strong id="feels-like">–°</strong> · máx <strong id="temp-max">–°</strong> / mín <strong id="temp-min">–°</strong></p>
+        </div>
+
+        <ul class="hero__stats">
+          <li><span class="stat__label">Umidade</span><span id="humidity" class="stat__value">–</span></li>
+          <li><span class="stat__label">Vento</span><span id="wind" class="stat__value">–</span></li>
+          <li><span class="stat__label">Índice UV</span><span id="uv" class="stat__value">–</span></li>
+          <li><span class="stat__label">Pressão</span><span id="pressure" class="stat__value">–</span></li>
+          <li><span class="stat__label">Chuva (1h)</span><span id="precip" class="stat__value">–</span></li>
+          <li><span class="stat__label">Nascer / pôr do sol</span><span id="sun" class="stat__value">–</span></li>
+        </ul>
+      </section>
+
+      <!-- Próximas horas -->
+      <section class="card" aria-label="Previsão por hora">
+        <h3 class="card__title">Próximas 24 horas</h3>
+        <div id="hourly" class="hourly" tabindex="0"></div>
+      </section>
+
+      <!-- Próximos dias -->
+      <section class="card" aria-label="Previsão para 7 dias">
+        <h3 class="card__title">Próximos 7 dias</h3>
+        <ul id="daily" class="daily"></ul>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <p>Dados: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Feito por Dario, o Programador Poeta 🧙</p>
+    </footer>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
